@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkbox Image Billing</title>
+</head>
+<body>
+
+<h2>Select Products</h2>
+
+<form>
+  <input type="checkbox" id="p1" value="Car" onchange="update()"> Car - ₹100000
+  Qty: <input type="number" id="q1" value="1" min="1"><br>
+  <input type="checkbox" id="p2" value="Bike" onchange="update()"> Bike - ₹50000
+  Qty: <input type="number" id="q2" value="1" min="1"><br>
+  <input type="checkbox" id="p3" value="Bus" onchange="update()"> Bus - ₹200000
+  Qty: <input type="number" id="q3" value="1" min="1"><br><br>
+
+  <button type="button" onclick="generateBill()">Generate Bill</button>
+</form>
+
+<h3>Selected Images:</h3>
+<div id="imageContainer"></div>
+
+<h3>Bill:</h3>
+<div id="billContainer"></div>
+
+<script>
+function update() {
+  let imageContainer = document.getElementById("imageContainer");
+  imageContainer.innerHTML = "";
+
+  if (document.getElementById("p1").checked) {
+    imageContainer.innerHTML += '<img src="https://via.placeholder.com/100?text=Car" style="margin:10px">';
+  }
+  if (document.getElementById("p2").checked) {
+    imageContainer.innerHTML += '<img src="https://via.placeholder.com/100?text=Bike" style="margin:10px">';
+  }
+  if (document.getElementById("p3").checked) {
+    imageContainer.innerHTML += '<img src="https://via.placeholder.com/100?text=Bus" style="margin:10px">';
+  }
+}
+
+function generateBill() {
+  let bill = "";
+  let total = 0;
+
+  if (document.getElementById("p1").checked) {
+    let qty = parseInt(document.getElementById("q1").value);
+    let price = 100000;
+    let amt = qty * price;
+    bill += `Car: ₹${price} × ${qty} = ₹${amt}<br>`;
+    total += amt;
+  }
+
+  if (document.getElementById("p2").checked) {
+    let qty = parseInt(document.getElementById("q2").value);
+    let price = 50000;
+    let amt = qty * price;
+    bill += `Bike: ₹${price} × ${qty} = ₹${amt}<br>`;
+    total += amt;
+  }
+
+  if (document.getElementById("p3").checked) {
+    let qty = parseInt(document.getElementById("q3").value);
+    let price = 200000;
+    let amt = qty * price;
+    bill += `Bus: ₹${price} × ${qty} = ₹${amt}<br>`;
+    total += amt;
+  }
+
+  bill += `<strong>Total Bill: ₹${total}</strong>`;
+  document.getElementById("billContainer").innerHTML = bill;
+}
+</script>
+
+</body>
+</html>
